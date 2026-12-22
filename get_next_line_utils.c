@@ -6,7 +6,7 @@
 /*   By: yfarhat <yfarhat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 16:30:20 by yfarhat           #+#    #+#             */
-/*   Updated: 2026/12/21 20:37:37 by yfarhat          ###   ########.fr       */
+/*   Updated: 2026/12/22 18:07:13 by yfarhat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,8 +18,8 @@ void	*ft_memcpy(void *dst, const void *src, size_t n)
 	const unsigned char	*ptr_src;
 	size_t				i;
 
-	ptr_dst = (unsigned char *) dst;
-	ptr_src = (const unsigned char *) src;
+	ptr_dst = (unsigned char *)dst;
+	ptr_src = (const unsigned char *)src;
 	i = 0;
 	while (i < n)
 	{
@@ -39,19 +39,19 @@ size_t	ft_strlen(const char *s)
 	return (i);
 }
 
-int is_there_line(char *str)
+int	is_there_line(char *str)
 {
-    int len;
+	int	len;
 
-    len = 0;
-    while (str && *str)
-    {
-        if (*str == '\n')
-            return (len + 1);
-        len++;
-        str++;
-    }
-    return (0);
+	len = 0;
+	while (str && *str)
+	{
+		if (*str == '\n')
+			return (len + 1);
+		len++;
+		str++;
+	}
+	return (0);
 }
 
 char	*ft_strjoin(char const *s1, char const *s2)
@@ -64,9 +64,11 @@ char	*ft_strjoin(char const *s1, char const *s2)
 		return (NULL);
 	if (!s1)
 		len_1 = 0;
-	else 
+	else
 		len_1 = ft_strlen(s1);
 	len_2 = ft_strlen(s2);
+	if (len_1 > SIZE_MAX - len_2 - 1)
+		return (NULL);
 	str = malloc(len_1 + len_2 + 1);
 	if (!str)
 		return (NULL);
