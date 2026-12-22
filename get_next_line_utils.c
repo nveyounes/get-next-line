@@ -6,7 +6,7 @@
 /*   By: yfarhat <yfarhat@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/20 16:30:20 by yfarhat           #+#    #+#             */
-/*   Updated: 2026/12/21 12:37:02 by yfarhat          ###   ########.fr       */
+/*   Updated: 2026/12/21 20:37:37 by yfarhat          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,7 @@ int is_there_line(char *str)
     int len;
 
     len = 0;
-    while (*str)
+    while (str && *str)
     {
         if (*str == '\n')
             return (len + 1);
@@ -60,14 +60,18 @@ char	*ft_strjoin(char const *s1, char const *s2)
 	size_t	len_2;
 	char	*str;
 
-	if (!s1 || !s2)
+	if (!s2)
 		return (NULL);
-	len_1 = ft_strlen(s1);
+	if (!s1)
+		len_1 = 0;
+	else 
+		len_1 = ft_strlen(s1);
 	len_2 = ft_strlen(s2);
 	str = malloc(len_1 + len_2 + 1);
 	if (!str)
 		return (NULL);
-	ft_memcpy(str, s1, len_1);
+	if (s1)
+		ft_memcpy(str, s1, len_1);
 	ft_memcpy(str + len_1, s2, len_2);
 	str[len_1 + len_2] = '\0';
 	return (str);
@@ -80,8 +84,6 @@ char	*ft_substr(char const *s, unsigned int start)
 
 	if (!s)
 		return (NULL);
-	if (start >= ft_strlen(s))
-		return (ft_strdup(""));
 	final_len = ft_strlen(s + start);
 	str = malloc(final_len + 1);
 	if (!str)
